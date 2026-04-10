@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.home-v3 {
+  /* ── Core Backgrounds ── */
+  --bg-void:        #0D0D0F;   /* Deepest black — hero, navbar */
+  --bg-deep:        #111113;   /* Cards, panels */
+  --bg-surface:     #17171A;   /* Elevated surfaces */
+  --bg-elevated:    #1E1E22;   /* Hover states, inputs */
+  --bg-overlay:     rgba(13,13,15,0.85); /* Glassmorphism */
+
+  /* ── Brand Accents ── */
+  --amber:          #FF6B2B;   /* PRIMARY — alerts, CTAs, hero glow */
+  --amber-glow:     rgba(255,107,43,0.15);
+  --amber-dim:      #CC4D1A;
+  --teal:           #00E5CC;   /* SECONDARY — data, safe states, links */
+  --teal-glow:      rgba(0,229,204,0.12);
+  --teal-dim:       #00B5A0;
+
+  /* ── Alert Severity System ── */
+  --critical:       #FF3B3B;   /* Red — immediate danger */
+  --critical-glow:  rgba(255,59,59,0.2);
+  --severe:         #FF6B2B;   /* Amber — severe */
+  --warning:        #FFB800;   /* Yellow — warning */
+  --advisory:       #00E5CC;   /* Teal — advisory */
+  --safe:           #22C55E;   /* Green — all clear */
+
+  /* ── Text ── */
+  --text-primary:   #F2F2F0;
+  --text-secondary: #A8A8A0;
+  --text-muted:     #606060;
+  --text-accent:    #FF6B2B;
+
+  /* ── Borders ── */
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.18);
+  --border-amber:   rgba(255,107,43,0.35);
+  --border-teal:    rgba(0,229,204,0.30);
+
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.home-v3 .display-xl { font: 500 clamp(56px,7vw,96px)/1.0 'Instrument Serif', serif; letter-spacing: -0.03em; }
+.home-v3 .display-lg { font: 500 clamp(40px,5vw,72px)/1.05 'Instrument Serif', serif; letter-spacing: -0.025em; }
+.home-v3 .display-md { font: 500 clamp(28px,3.5vw,48px)/1.1 'Instrument Serif', serif; letter-spacing: -0.02em; }
+.home-v3 .label      { font: 500 11px/1 'DM Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.home-v3 .body-lg    { font: 400 18px/1.7 'DM Sans', sans-serif; }
+.home-v3 .body-md    { font: 400 16px/1.7 'DM Sans', sans-serif; }
+.home-v3 .mono       { font: 400 13px/1.5 'JetBrains Mono', monospace; }
+
+.home-v3 .hero {
+  position: relative;
+}
+
+/* Grid lines (like Bloomberg terminal) */
+.home-v3 .hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.home-v3 .ticker-container {
+  background: rgba(255,107,43,0.08);
+  border-top: 1px solid var(--border-amber);
+  border-bottom: 1px solid var(--border-amber);
+}
+
+.home-v3 .how-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  padding: 48px;
+  width: 500px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.home-v3 .how-card:hover {
+  border-color: var(--border-amber);
+  box-shadow: 0 0 40px var(--amber-glow);
+}
+
+.home-v3 .feature-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  padding: 40px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.home-v3 .feature-card.active {
+  border-top: 2px solid var(--amber);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+}
+
+.home-v3 .nav-link {
+  position: relative;
+}
+
+.home-v3 .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--amber);
+  transition: width 0.3s ease;
+}
+
+.home-v3 .nav-link:hover::after {
+  width: 100%;
+}
